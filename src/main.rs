@@ -4,8 +4,8 @@ use std::error::Error; // Standard error handling stuff
 use std::path::Path; // Helps us check if files exist
 
 /// This struct defines what commands the user can type in the terminal
-/// It's like a menu of options for our app
-#[derive(Parser)] // This magic line makes clap automatically parse command-line arguments for us
+
+#[derive(Parser)] // This line makes clap automatically parse command-line arguments for us
 struct UserArgs {
     /// Add a new task to your TODO list
     /// Usage: cargo run -- --add "1:Buy groceries"
@@ -13,8 +13,8 @@ struct UserArgs {
     #[clap(short, long, value_parser)]
     add: Option<String>, // Option means this is optional - user might not provide it
 
-    /// Mark a task on your TODO list as completed (removes it from the list)
-    /// Usage: cargo run -- --done 1
+    // Mark a task on your TODO list as completed (removes it from the list)
+    // Usage: cargo run -- --done 1
     #[clap(short, long, value_parser)]
     done: Option<usize>, // usize is just a positive number (like 1, 2, 3...)
 
@@ -30,12 +30,9 @@ fn main() -> Result<(), Box<dyn Error>> {
     // Parse the command-line arguments the user typed
     let u_arg = UserArgs::parse();
 
-    // This is the name of our database file - it'll be created in the same folder as the program
     let database_name = "cli_task.db";
 
     // Now we check what the user wants to do
-    // Think of this like a big "if-else" chain
-
     if let Some(task_to_add) = u_arg.add {
         // User wants to add a task! Call the add_task function
         add_task(database_name, &task_to_add)?;
@@ -50,6 +47,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     Ok(()) // Everything went well! Return success
 }
+
 // This function adds a new task to our database
 // db_name: the name of our database file
 // new_task: the task the user wants to add (should be in format "id:task description")
@@ -97,6 +95,7 @@ fn add_task(db_name: &str, new_task: &String) -> Result<(), Box<dyn Error>> {
     }
     Ok(()) // All done!
 }
+
 // This function removes a task from the database (because you completed it - nice job!)
 // db_name: the name of our database file
 // old_task: the ID of the task you want to remove (like 1, 2, 3...)
@@ -130,6 +129,7 @@ fn task_done(db_name: &str, old_task: usize) -> Result<(), Box<dyn Error>> {
     };
     Ok(()) // All done!
 }
+
 // This function shows all the tasks you have in your TODO list
 // db_name: the name of our database file
 fn list_all_tasks(db_name: &str) -> Result<(), Box<dyn Error>> {
